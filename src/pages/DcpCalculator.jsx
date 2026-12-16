@@ -43,7 +43,7 @@ function SectionHeading({ icon: Icon, title, subtitle }) {
 }
 
 function Dash({ value }) {
-  return <span>{value === null || value === undefined ? '—' : value}</span>;
+  return <span>{value === null || value === undefined ? 'N/A' : value}</span>;
 }
 
 function TypeBadge({ row }) {
@@ -161,7 +161,7 @@ export default function DcpCalculator() {
     if (entries.length === 0) return;
     try {
       await exportDcpAllPdf(entries);
-      setNotice(`Combined PDF downloaded — ${entries.length} experiment(s).`);
+      setNotice(`Combined PDF downloaded ,  ${entries.length} experiment(s).`);
     } catch (err) {
       console.error(err);
       setNotice('Could not build the combined PDF. Please try again.');
@@ -231,7 +231,7 @@ export default function DcpCalculator() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'dcp-calculator-results.csv';
+    a.download = 'dcp_calculator_results.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -312,7 +312,7 @@ export default function DcpCalculator() {
           <TypeBadge row={r} />
         </td>
         <td className="px-4 py-2 text-xs font-mono text-emerald-800 dark:text-emerald-300">
-          {r.calc ? r.calc : '—'}
+          {r.calc ? r.calc : 'N/A'}
         </td>
       </tr>
     ));
@@ -351,7 +351,7 @@ export default function DcpCalculator() {
             <ol className="grid gap-3 sm:grid-cols-2">
               {[
                 'Add a reading for each hammer blow (8 kg hammer, 50 cm drop).',
-                'Enter the penetration depth (mm) for each blow — serial numbers are automatic.',
+                'Enter the penetration depth (mm) for each blow ,  serial numbers are automatic.',
                 'Click “Calculate Results” to generate the detailed table and transition interpolation.',
                 'Review the soil strength summary per 150 mm band and the total soil strength (kPa).',
                 'Download CSV, copy the table to Excel, or use “All Reports” to download a combined PDF for multiple experiments.',
@@ -514,7 +514,7 @@ export default function DcpCalculator() {
         <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
           <span className="text-sm font-bold text-emerald-800 dark:text-emerald-300">Total Soil Strength: </span>
           <span className="text-2xl font-extrabold text-emerald-800 dark:text-emerald-300">
-            {results ? fmt(results.total) : '—'}
+            {results ? fmt(results.total) : 'N/A'}
           </span>
           <span className="ml-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">kPa</span>
         </div>
@@ -582,7 +582,7 @@ export default function DcpCalculator() {
 
         {copied && (
           <p className="no-print mt-3 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-900">
-            Table and total soil strength copied — paste directly into Excel.
+            Table and total soil strength copied ,  paste directly into Excel.
           </p>
         )}
 

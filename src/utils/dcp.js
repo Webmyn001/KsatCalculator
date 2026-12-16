@@ -118,8 +118,8 @@ export function calculateRangeSummary(detail) {
 
   return {
     ranges: sums.map((value, k) => ({
-      label: `${k * 15}–${(k + 1) * 15} cm`,
-      depthSpec: `${k * 150}–${(k + 1) * 150} mm`,
+      label: `${k * 15}, ${(k + 1) * 15} cm`,
+      depthSpec: `${k * 150}, ${(k + 1) * 150} mm`,
       value,
     })),
     total,

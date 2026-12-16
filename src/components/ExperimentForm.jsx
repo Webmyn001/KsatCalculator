@@ -12,7 +12,7 @@ const FIELDS = [
   {
     name: 'name',
     label: 'Experiment Name',
-    placeholder: 'e.g. Plot A — Hillside field',
+    placeholder: 'e.g. Plot A ,  Hillside field',
     icon: ClipboardList,
     required: true,
   },

@@ -49,7 +49,7 @@ export default function HistoryPanel({
               </p>
               <p className="text-xs text-violet-700/80 dark:text-violet-300/80">
                 One PDF containing all {exportCount} experiment{exportCount === 1 ? '' : 's'} in this
-                session — experiment info, measurement table, equations and graph.
+                session ,  experiment info, measurement table, equations and graph.
               </p>
             </div>
             <button
@@ -96,23 +96,23 @@ export default function HistoryPanel({
                           {h.experiment.name || 'Untitled experiment'}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
-                          {h.experiment.date ? formatDate(h.experiment.date) : '—'}
+                          {h.experiment.date ? formatDate(h.experiment.date) : 'N/A'}
                           {h.experiment.location ? ` · ${h.experiment.location}` : ''}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
                           <Gauge className="h-3 w-3" aria-hidden="true" />
-                          K = {h.k != null ? formatNumber(h.k, 6) : '—'} cm/s
+                          K = {h.k != null ? formatNumber(h.k, 6) : 'N/A'} cm/s
                         </span>
                       </div>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       <span>
-                        Total inf.: {h.totalInfiltrationCm3 != null ? formatNumber(h.totalInfiltrationCm3, 2) : '—'} cm³
+                        Total inf.: {h.totalInfiltrationCm3 != null ? formatNumber(h.totalInfiltrationCm3, 2) : 'N/A'} cm³
                       </span>
-                      <span>R² = {h.r2 != null ? formatNumber(h.r2, 4) : '—'}</span>
-                      <span>Soil: {h.soilTexture || 'Custom'} (A = {h.aParam ?? '—'})</span>
+                      <span>R² = {h.r2 != null ? formatNumber(h.r2, 4) : 'N/A'}</span>
+                      <span>Soil: {h.soilTexture || 'Custom'} (A = {h.aParam ?? 'N/A'})</span>
                     </div>
                     <div className="mt-3 flex gap-2">
                       <button

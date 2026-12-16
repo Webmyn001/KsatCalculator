@@ -24,13 +24,13 @@ const FORMULAS = [
     icon: Sigma,
     title: 'Polynomial Regression',
     formula: 'y = ax² + bx + c',
-    note: 'Least-squares fit of cumulative infiltration depth (y) against √time (x). a, b, c rounded to 4 decimal places.',
+    note: 'Linear fit of cumulative infiltration depth (y) against √time (x). a, b, c rounded to 4 decimal places.',
   },
   {
     icon: Gauge,
     title: 'Hydraulic Conductivity',
     formula: 'K = a / A',
-    note: 'A is the Van Genuchten parameter determined by soil texture (Zhang, 1997) — it accounts for the disk radius and 2 cm suction.',
+    note: 'A is the Van Genuchten parameter determined by soil texture (Zhang, 1997) ,  it accounts for the disk radius and 2 cm suction.',
   },
 ];
 
@@ -75,7 +75,7 @@ export default function FormulaSection() {
           </div>
           <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
             A is the Van Genuchten parameter determined by soil texture. Select a texture from the
-            lookup table or enter a custom value — A affects only the final hydraulic conductivity.
+            lookup table or enter a custom value ,  A affects only the final hydraulic conductivity.
           </p>
         </div>
       )}

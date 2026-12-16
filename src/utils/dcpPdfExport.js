@@ -153,16 +153,16 @@ export async function exportDcpAllPdf(entries, opts = {}) {
       body: detail.map((r) => [
         r.serial,
         String(r.depth),
-        r.prevDepth == null ? '—' : String(r.prevDepth),
-        r.nextDepth == null ? '—' : String(r.nextDepth),
-        r.transitionPoint == null ? '—' : String(r.transitionPoint),
+        r.prevDepth == null ? 'N/A' : String(r.prevDepth),
+        r.nextDepth == null ? 'N/A' : String(r.nextDepth),
+        r.transitionPoint == null ? 'N/A' : String(r.transitionPoint),
         fmt(r.energy),
         r.type === 'transition'
           ? r.inserted
             ? 'Transition (auto)'
             : 'Transition'
           : 'Normal',
-        r.calc ? sanitize(r.calc) : '—',
+        r.calc ? sanitize(r.calc) : 'N/A',
       ]),
       didDrawPage: redraw,
     });

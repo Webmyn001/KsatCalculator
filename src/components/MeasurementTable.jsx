@@ -42,7 +42,7 @@ export default function MeasurementTable({
     if (f.negative || f.invalid) {
       issues.push({
         type: 'error',
-        text: `Row ${i + 1}: volume must be a non-negative number.`,
+        text: `Row ${i + 1}: volume must be a number that is zero or greater.`,
       });
     } else if (f.increased) {
       issues.push({
@@ -126,7 +126,7 @@ export default function MeasurementTable({
               <th className={TH}>
                 <span className="inline-flex items-center gap-1">
                   √Time
-                  <InfoTip text="Square root of elapsed time. Plotted on the x-axis for the polynomial regression." />
+                  <InfoTip text="Square root of elapsed time. Plotted on the x axis for the polynomial regression." />
                 </span>
               </th>
               <th className={TH}>
@@ -167,19 +167,19 @@ export default function MeasurementTable({
                     inputMode="decimal"
                     value={volumeInputs[r.index]}
                     onChange={(e) => onVolumeChange(r.index, e.target.value)}
-                    placeholder="—"
+                    placeholder="N/A"
                     aria-label={`Volume remaining at ${r.time} seconds`}
                     className={cellClass(flags[r.index])}
                   />
                 </td>
                 <td className="px-3 py-2 text-center font-mono text-slate-600 dark:text-slate-300">
-                  {r.infiltration != null ? formatNumber(r.infiltration, 2, scientific) : '—'}
+                  {r.infiltration != null ? formatNumber(r.infiltration, 2, scientific) : 'N/A'}
                 </td>
                 <td className="px-3 py-2 text-center font-mono font-medium text-slate-700 dark:text-slate-200">
-                  {r.cumulative != null ? formatNumber(r.cumulative, 2, scientific) : '—'}
+                  {r.cumulative != null ? formatNumber(r.cumulative, 2, scientific) : 'N/A'}
                 </td>
                 <td className="px-3 py-2 text-center font-mono font-medium text-emerald-700 dark:text-emerald-400">
-                  {r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3, scientific) : '—'}
+                  {r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3, scientific) : 'N/A'}
                 </td>
               </tr>
             ))}
@@ -193,7 +193,7 @@ export default function MeasurementTable({
           Disk area = 14.53 cm²
         </span>
         <span className="text-slate-400 dark:text-slate-500">
-          Only the Volume Remaining column is editable — everything else updates instantly.
+          Only the Volume Remaining column is editable ,  everything else updates instantly.
         </span>
       </div>
 

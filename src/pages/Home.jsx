@@ -126,7 +126,7 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
       accent: 'sky',
       title: 'Moisture Meter Calibration',
       description:
-        'Calibrate a moisture meter from oven-dried samples, then convert field readings to estimated moisture content.',
+        'Calibrate a moisture meter from oven dried samples, then convert field readings to estimated moisture content.',
       onClick: onStartCalibration,
       buttonLabel: 'Open Moisture Meter',
     },
@@ -147,7 +147,7 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
               Enter your field readings, get instant results, and download ready-to-use
-              reports — all in your browser.
+              reports ,  all in your browser.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button
@@ -183,7 +183,7 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
             Choose a calculator
           </h3>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Three tools for common soil-physics field and lab calculations.
+            Three tools for common soil physics field and lab calculations.
           </p>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
@@ -200,7 +200,7 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
             How to use
           </h3>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Step-by-step guides for each calculator.
+            Simple guides for each calculator.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
               color="sky"
               steps={[
                 'Open Moisture Meter Calibration and enter the core sampler volume (and water density if needed).',
-                'For each sample (Dry, Moist, Wet), enter the meter reading, wet mass, and oven-dry mass.',
+                'For each sample (Dry, Moist, Wet), enter the meter reading, wet mass, and oven dry mass.',
                 'The app calculates gravimetric/volumetric moisture and fits the calibration equation MC = aR + b.',
                 'Enter field meter readings to get estimated moisture content.',
                 'Download results as CSV, Excel, or PDF, or download the calibration sample table to Excel.',
@@ -309,7 +309,7 @@ function Workspace({ calc, toast, dark, graphRef }) {
       }
       if (entries.length === 0) return;
       await exportAllPdf(entries, { unit, dateGenerated: todayISO() });
-      toast(`Combined PDF downloaded — ${entries.length} experiment(s).`);
+      toast(`Combined PDF downloaded ,  ${entries.length} experiment(s).`);
     } catch (err) {
       console.error(err);
       toast('Could not build the combined PDF. Please try again.', 'warning');
@@ -376,7 +376,7 @@ function Workspace({ calc, toast, dark, graphRef }) {
         <h1 className="text-xl font-extrabold text-emerald-800">
           MINI DISK INFILTROMETER CALCULATOR
         </h1>
-        <p className="text-sm">2 cm Suction — Infiltration &amp; Hydraulic Conductivity Report</p>
+        <p className="text-sm">2 cm Suction ,  Infiltration &amp; Hydraulic Conductivity Report</p>
         <p className="text-sm">
           {experiment.name ? `Experiment: ${experiment.name}` : ''}
           {experiment.researcher ? ` · Researcher: ${experiment.researcher}` : ''}

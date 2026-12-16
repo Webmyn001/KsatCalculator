@@ -11,7 +11,7 @@ import {
 import { fmt } from '../utils/dcp';
 
 function formatWhen(iso) {
-  if (!iso) return '—';
+  if (!iso) return 'N/A';
   try {
     return new Date(iso).toLocaleString('en-GB', {
       day: '2-digit',
@@ -21,7 +21,7 @@ function formatWhen(iso) {
       minute: '2-digit',
     });
   } catch {
-    return '—';
+    return 'N/A';
   }
 }
 
@@ -64,7 +64,7 @@ export default function DcpHistoryPanel({
               </p>
               <p className="text-xs text-violet-700/80 dark:text-violet-300/80">
                 One PDF containing all {exportCount} experiment{exportCount === 1 ? '' : 's'} in this
-                session — readings, detailed calculation, transition interpolation, summary and total.
+                session ,  readings, detailed calculation, transition interpolation, summary and total.
               </p>
             </div>
             <button
@@ -117,7 +117,7 @@ export default function DcpHistoryPanel({
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
                         <Gauge className="h-3 w-3" aria-hidden="true" />
-                        Total = {h.total != null ? fmt(h.total) : '—'} kPa
+                        Total = {h.total != null ? fmt(h.total) : 'N/A'} kPa
                       </span>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">

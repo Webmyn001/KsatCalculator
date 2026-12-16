@@ -77,7 +77,7 @@ export default function ExportButtons({
 
   const handleCopy = busy(async () => {
     await copyTableToClipboard(rows, unit);
-    toast('Table copied — paste directly into Excel.');
+    toast('Table copied ,  paste directly into Excel.');
   });
 
   const handleNext = () => {

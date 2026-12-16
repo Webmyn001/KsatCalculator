@@ -21,7 +21,7 @@ export async function exportFieldExcel(fieldRows, opts = {}) {
   if (title) rows.push([]);
   if (fit && fit.equation) {
     rows.push(['Calibration Equation', fit.equation]);
-    rows.push(['Samples fitted (n)', fit.n == null ? '—' : String(fit.n)]);
+    rows.push(['Samples fitted (n)', fit.n == null ? 'N/A' : String(fit.n)]);
     rows.push([]);
   }
   rows.push(['Sample / Location', 'Instrument Reading (R)', 'Estimated Moisture (%)']);
@@ -59,7 +59,7 @@ export async function exportCalibrationSamplesExcel(samples, opts = {}) {
   if (title) rows.push([]);
   if (fit && fit.equation) {
     rows.push(['Calibration Equation', fit.equation]);
-    rows.push(['Samples fitted (n)', fit.n == null ? '—' : String(fit.n)]);
+    rows.push(['Samples fitted (n)', fit.n == null ? 'N/A' : String(fit.n)]);
     if (opts.samplerVolume && Number.isFinite(Number(opts.samplerVolume))) {
       rows.push(['Core Sampler Volume', `${Number(opts.samplerVolume)} cm³`]);
     }
@@ -86,8 +86,8 @@ export async function exportCalibrationSamplesExcel(samples, opts = {}) {
       s.reading === '' || s.reading == null ? '' : String(s.reading),
       s.wetMass === '' || s.wetMass == null ? '' : String(s.wetMass),
       s.dryMass === '' || s.dryMass == null ? '' : String(s.dryMass),
-      s.gravimetric == null ? '—' : formatNumber(s.gravimetric, 4, false),
-      s.volumetric == null ? '—' : formatNumber(s.volumetric, 4, false),
+      s.gravimetric == null ? 'N/A' : formatNumber(s.gravimetric, 4, false),
+      s.volumetric == null ? 'N/A' : formatNumber(s.volumetric, 4, false),
     ]),
   );
   const sheet = XLSX.utils.aoa_to_sheet(rows);
@@ -137,7 +137,7 @@ export async function exportFieldPdf(fieldRows, opts = {}) {
       style: 'bold',
     });
     y += 6;
-    const sampleLine = `Samples fitted = ${fit.n == null ? '—' : fit.n}`;
+    const sampleLine = `Samples fitted = ${fit.n == null ? 'N/A' : fit.n}`;
     headerLines.push({ text: sampleLine, y, size: 9, style: 'normal' });
     y += 6.5;
   }
@@ -161,8 +161,8 @@ export async function exportFieldPdf(fieldRows, opts = {}) {
     head: [['Sample / Location', 'Instrument Reading (R)', 'Estimated Moisture (%)']],
     body: fieldRows.map((f) => [
       sanitize(f.label),
-      f.reading === '' || f.reading == null ? '—' : String(f.reading),
-      f.moisture == null || !Number.isFinite(f.moisture) ? '—' : `${formatNumber(f.moisture, 2)} %`,
+      f.reading === '' || f.reading == null ? 'N/A' : String(f.reading),
+      f.moisture == null || !Number.isFinite(f.moisture) ? 'N/A' : `${formatNumber(f.moisture, 2)} %`,
     ]),
   });
 

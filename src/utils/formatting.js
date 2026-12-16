@@ -9,7 +9,7 @@ export function round(value, decimals = 4) {
 }
 
 export function formatNumber(value, decimals = 4, scientific = false) {
-  if (isNullish(value)) return '—';
+  if (isNullish(value)) return 'N/A';
   if (scientific && value !== 0 && (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3)) {
     return value.toExponential(4);
   }
@@ -21,7 +21,8 @@ export function formatNumber(value, decimals = 4, scientific = false) {
 export function formatEquation(regression) {
   if (!regression) return 'No valid data';
   const { a, b } = regression;
-  return `y = ${formatNumber(a, 4)}x² ${b >= 0 ? '+' : '−'} ${formatNumber(Math.abs(b), 4)}x`;
+  const sign = b >= 0 ? '+' : '-';
+  return `y = ${formatNumber(a, 4)}x^2 ${sign} ${formatNumber(Math.abs(b), 4)}x`;
 }
 
 export function todayISO() {
@@ -31,7 +32,7 @@ export function todayISO() {
 }
 
 export function formatDate(iso) {
-  if (!iso) return '—';
+  if (!iso) return 'N/A';
   const [y, m, d] = iso.split('-');
   const months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

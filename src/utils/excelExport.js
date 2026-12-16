@@ -47,7 +47,7 @@ export async function exportExcel({
         : 'N/A';
 
   const reportRows = [
-    ['KunsatCalculator - Mini Disk Infiltrometer (2 cm Suction)'],
+    ['KunsatCalculator: Mini Disk Infiltrometer (2 cm Suction)'],
     ['Infiltration & Hydraulic Conductivity Report'],
     [],
     ['Experiment Name', experiment.name || 'N/A'],

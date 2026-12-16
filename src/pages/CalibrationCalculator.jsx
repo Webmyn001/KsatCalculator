@@ -87,7 +87,7 @@ export default function CalibrationCalculator({ isDark }) {
   const [rows, setRows] = useState(DEFAULT_ROWS);
 
   // Reference moisture is measured gravimetrically (g/g by oven drying), but the
-  // instrument reads volumetric moisture. Using the core-sampler volume and the
+  // instrument reads volumetric moisture. Using the core sampler volume and the
   // density of water we convert every reference to volumetric before fitting:
   //   cw = (Mw - Md) / Md * 100          gravimetric (%)
   //   ρb = Md / V                        bulk density
@@ -178,7 +178,7 @@ export default function CalibrationCalculator({ isDark }) {
     try {
       parsed = JSON.parse(jsonText.trim());
     } catch {
-      setJsonError('Invalid JSON — please check the syntax.');
+      setJsonError('Invalid JSON ,  please check the syntax.');
       return;
     }
     if (!Array.isArray(parsed)) {
@@ -198,7 +198,7 @@ export default function CalibrationCalculator({ isDark }) {
     });
     const valid = rowsArr.filter(Boolean);
     if (valid.length === 0) {
-      setJsonError('No readings found in the JSON — use e.g. [{"label":"Plot A","reading":45}, ...] or [45, 52, 38].');
+      setJsonError('No readings found in the JSON ,  use e.g. [{"label":"Plot A","reading":45}, ...] or [45, 52, 38].');
       return;
     }
     setFieldRows((fs) => [...fs, ...valid]);
@@ -245,7 +245,7 @@ export default function CalibrationCalculator({ isDark }) {
       : prevExists < 2
         ? 'At least two calibration samples are needed to fit MC = aR + b.'
         : fit.a == null
-          ? 'All calibration readings are identical (same instrument reading) — a linear fit cannot be defined.'
+          ? 'All calibration readings are identical (same instrument reading) ,  a linear fit cannot be defined.'
           : null;
 
   return (
@@ -260,7 +260,7 @@ export default function CalibrationCalculator({ isDark }) {
           but the oven drying reference is{' '}
           <span className="font-semibold">gravimetric</span> (g water per g dry soil).
           Enter the <span className="font-semibold">volume of the core sampler</span>, the
-          density of water, and the wet and dry soil masses for each sample — the page
+          density of water, and the wet and dry soil masses for each sample ,  the page
           converts every reference to volumetric moisture before fitting. At least two
           samples with distinct readings are needed (ideally Dry, Moist and Wet).
         </p>
@@ -289,7 +289,7 @@ export default function CalibrationCalculator({ isDark }) {
             </li>
             <li>
               Aim for at least <span className="font-semibold">three</span> samples spanning
-              the range you care about — typically labelled Dry, Moist and Wet.
+              the range you care about ,  typically labelled Dry, Moist and Wet.
             </li>
             <li>
               Enter each sample below: condition label, meter reading, wet mass and dry mass.
@@ -316,7 +316,7 @@ export default function CalibrationCalculator({ isDark }) {
             </li>
             <li>
               Check the fitted <span className="font-mono font-semibold">MC = aR + b</span>{' '}
-              equation and its R² / RMSE — a good calibration has R² close to 1.
+              equation and its R² / RMSE ,  a good calibration has R² close to 1.
             </li>
             <li>
               In <span className="font-semibold">Field Conversion</span>, add readings one by
@@ -337,7 +337,7 @@ export default function CalibrationCalculator({ isDark }) {
           <SectionHeading
             icon={Ruler}
             title="Calibration Samples"
-            subtitle="For each sample enter the instrument reading plus the wet and dry soil masses. The core-sampler volume converts references to volumetric moisture automatically."
+            subtitle="For each sample enter the instrument reading plus the wet and dry soil masses. The core sampler volume converts references to volumetric moisture automatically."
           />
           <div className="mb-4 grid gap-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-800/50 dark:ring-slate-700 lg:grid-cols-3">
             <div>
@@ -585,7 +585,7 @@ export default function CalibrationCalculator({ isDark }) {
           <SectionHeading
             icon={Sigma}
             title="Calibration Equation"
-            subtitle="Least-squares linear fit MC = aR + b."
+            subtitle="Linear fit: MC = aR + b."
           />
           {fit.a != null ? (
             <>
@@ -634,7 +634,7 @@ export default function CalibrationCalculator({ isDark }) {
           <SectionHeading
             icon={Ruler}
             title="Field Conversion"
-            subtitle={`Apply the calibration equation to field instrument readings → Estimated ${hasSampleVolume ? 'Volumetric' : 'Reference-Equivalent'} Moisture Content.`}
+            subtitle={`Apply the calibration equation to field instrument readings → Estimated ${hasSampleVolume ? 'Volumetric' : 'Reference Equivalent'} Moisture Content.`}
           />
           {!canConvert && prevExists >= 2 ? (
             <div className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:ring-amber-900">
@@ -649,12 +649,12 @@ export default function CalibrationCalculator({ isDark }) {
                   </label>
                   <input
                     className={`${INPUT} w-72`}
-                    placeholder="e.g. Moisture calibration – Plot 1, Farm East"
+                    placeholder="e.g. Moisture calibration ,  Plot 1, Farm East"
                     value={experimentName}
                     onChange={(e) => setExperimentName(e.target.value)}
                   />
                   <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-                    Optional — printed in the PDF and Excel report.
+                    Optional ,  printed in the PDF and Excel report.
                   </p>
                 </div>
                 <div>
@@ -682,7 +682,7 @@ export default function CalibrationCalculator({ isDark }) {
                       type="button"
                       onClick={() => {
                         downloadCsv(
-                          `field-conversion-${todayISO()}.csv`,
+                          `field_conversion_${todayISO()}.csv`,
                           ['Sample / location', 'Instrument reading (R)', 'Estimated moisture (%)'],
                           convertedFieldRows().map((f) => [
                             f.label,
@@ -775,7 +775,7 @@ export default function CalibrationCalculator({ isDark }) {
                       <th className="py-2 pr-3">Sample / location</th>
                       <th className="py-2 pr-3">Instrument reading (R)</th>
                       <th className="py-2 text-right">
-                        Estimated {hasSampleVolume ? 'Volumetric' : 'Reference-Equivalent'} Moisture (%)
+                        Estimated {hasSampleVolume ? 'Volumetric' : 'Reference Equivalent'} Moisture (%)
                       </th>
                       <th className="py-2 pl-3 text-right">Actions</th>
                     </tr>

@@ -1,7 +1,7 @@
 /**
  * Soil moisture instrument calibration + gravimetric moisture utilities.
  *
- * Pure math module — no React, no side effects. Everything here is reusable
+ * Pure math module ,  no React, no side effects. Everything here is reusable
  * and unit-testable with `node`.
  *
  * Calibration model (soil lab convention):
@@ -16,7 +16,7 @@
 
 /**
  * Least-squares linear fit: MC = a*R + b
- * @param {Array<{reading: number, moisture: number}>} points — calibration pairs
+ * @param {Array<{reading: number, moisture: number}>} points ,  calibration pairs
  * @returns {{a: number|null, b: number|null, r2: number|null, rmse: number|null, n: number, equation: string|null}}
  */
 export function calculateLinearCalibration(points) {

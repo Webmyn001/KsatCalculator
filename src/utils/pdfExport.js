@@ -40,7 +40,7 @@ export async function exportPdf({
   });
   doc.setFontSize(11);
   doc.setFont('helvetica', 'normal');
-  doc.text('2 cm Suction — Infiltration & Hydraulic Conductivity Report', pageWidth / 2, 18, {
+  doc.text('2 cm Suction ,  Infiltration & Hydraulic Conductivity Report', pageWidth / 2, 18, {
     align: 'center',
   });
 
@@ -63,7 +63,7 @@ export async function exportPdf({
       ['Soil Type', sanitize(experiment.soilType)],
       ['Researcher', sanitize(experiment.researcher)],
       ['Experiment Date', sanitize(experiment.date)],
-      ['Van Genuchten Parameter A', aParam != null ? String(aParam) : '—'],
+      ['Van Genuchten Parameter A', aParam != null ? String(aParam) : 'N/A'],
       ['Soil Texture (A source)', sanitize(soilTexture) || 'Custom / Manual'],
       ['Disk Area (cm²)', String(DISK_AREA)],
     ],
@@ -92,10 +92,10 @@ export async function exportPdf({
     body: rows.map((r) => [
       r.time,
       formatNumber(r.sqrtTime, 4),
-      r.volume != null ? formatNumber(r.volume, 2) : '—',
-      r.infiltration != null ? formatNumber(r.infiltration, 2) : '—',
-      r.cumulative != null ? formatNumber(r.cumulative, 2) : '—',
-      r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3) : '—',
+      r.volume != null ? formatNumber(r.volume, 2) : 'N/A',
+      r.infiltration != null ? formatNumber(r.infiltration, 2) : 'N/A',
+      r.cumulative != null ? formatNumber(r.cumulative, 2) : 'N/A',
+      r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3) : 'N/A',
     ]),
   });
   y = doc.lastAutoTable.finalY + 8;

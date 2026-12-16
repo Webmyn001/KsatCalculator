@@ -32,7 +32,7 @@ export default function SummaryCards({
       value: formatNumber(totalInfiltrationCm3, 2, scientific),
       icon: Layers,
       accent: ACCENTS.teal,
-      tip: 'Cumᵢ = Cum(i−1) + Iᵢ — the running total of infiltrated volume at the end of the measurement period.',
+      tip: 'Cumᵢ = Cum(i−1) + Iᵢ ,  the running total of infiltrated volume at the end of the measurement period.',
     },
     {
       label: 'Final Cumulative Infiltration (cm)',
@@ -43,24 +43,24 @@ export default function SummaryCards({
     },
     {
       label: 'Hydraulic Conductivity (cm/s)',
-      value: k != null ? formatNumber(k, 6, scientific) : '—',
+      value: k != null ? formatNumber(k, 6, scientific) : 'N/A',
       icon: Gauge,
       accent: ACCENTS.violet,
       tip: 'K = C₁ / A, where C₁ is the quadratic coefficient of the fitted curve and A is the Van Genuchten parameter.',
     },
     {
       label: 'Polynomial Equation',
-      value: regression ? formatEquation(regression) : '—',
+      value: regression ? formatEquation(regression) : 'N/A',
       icon: Sigma,
       accent: ACCENTS.amber,
       tip: 'Second-order least-squares fit of cumulative infiltration (cm) vs √time: y = ax² + bx + c.',
     },
     {
       label: 'R²',
-      value: regression ? formatNumber(regression.r2, 4, scientific) : '—',
+      value: regression ? formatNumber(regression.r2, 4, scientific) : 'N/A',
       icon: Percent,
       accent: ACCENTS.rose,
-      tip: 'Coefficient of determination — how well the polynomial explains the observed data (1 = perfect fit).',
+      tip: 'Coefficient of determination ,  how well the polynomial explains the observed data (1 = perfect fit).',
     },
   ];
 

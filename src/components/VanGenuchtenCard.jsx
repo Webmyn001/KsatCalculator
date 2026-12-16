@@ -30,7 +30,7 @@ export default function VanGenuchtenCard({
             onChange={(e) => onSelectTexture(e.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/30"
           >
-            <option value="">— Select soil texture —</option>
+            <option value="">,  Select soil texture , </option>
             {SOIL_TEXTURES.map((s) => (
               <option key={s.texture} value={s.texture}>
                 {s.texture} (A = {s.a})
@@ -66,7 +66,7 @@ export default function VanGenuchtenCard({
           <p className="mt-1.5 flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
             {soilTexture === null && aParam != null ? (
               <>
-                Custom value — texture lookup cleared.
+                Custom value ,  texture lookup cleared.
               </>
             ) : (
               'Select a texture above, or type a custom value.'
@@ -76,7 +76,7 @@ export default function VanGenuchtenCard({
       </div>
 
       <div className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-xs leading-relaxed text-emerald-900 ring-1 ring-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-200 dark:ring-emerald-900">
-        Example values depend on soil texture — e.g. Sand ≈ 1.73, Loam ≈ 6.27,
+        Example values depend on soil texture ,  e.g. Sand ≈ 1.73, Loam ≈ 6.27,
         Clay ≈ 4.30. The selected value is used as the divisor in K = C₁ / A.
       </div>
     </div>
