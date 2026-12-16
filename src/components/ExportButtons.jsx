@@ -87,6 +87,9 @@ export default function ExportButtons({
         ? 'Current test saved to history. You can enter the next readings now.'
         : 'Ready for the next test. Enter your readings when ready.',
     );
+    setTimeout(() => {
+      document.getElementById('table')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
   return (

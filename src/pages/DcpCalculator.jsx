@@ -115,9 +115,12 @@ export default function DcpCalculator() {
     setCopied(false);
     setNotice(
       item
-        ? 'Experiment archived to history. Ready for the next test.'
+        ? 'Current test saved to history. Ready for the next test.'
         : 'Ready for the next test.',
     );
+    setTimeout(() => {
+      document.getElementById('dcp-readings')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
   const restoreHistory = (item) => {
@@ -378,7 +381,7 @@ export default function DcpCalculator() {
         <hr className="my-2 border-slate-400" />
       </div>
 
-      <section className="card no-print p-5 sm:p-6">
+      <section id="dcp-readings" className="card no-print p-5 sm:p-6">
         <SectionHeading
           icon={ClipboardList}
           title="Enter Readings"
