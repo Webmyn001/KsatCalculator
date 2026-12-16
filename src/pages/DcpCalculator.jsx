@@ -14,6 +14,7 @@ import {
   ClipboardCopy,
   FileDown,
   PlusCircle,
+  BookOpen,
 } from 'lucide-react';
 import { copyDcpTable } from '../utils/clipboard';
 import { exportDcpAllPdf } from '../utils/dcpPdfExport';
@@ -330,15 +331,43 @@ export default function DcpCalculator() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="no-print flex items-start gap-3 rounded-2xl bg-emerald-50 px-5 py-4 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:ring-emerald-900">
-        <Gauge className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-        <p className="text-sm leading-relaxed text-emerald-900 dark:text-emerald-200">
-          DCP procedure: 8 kg load dropped freely from 50 cm until penetration reaches 200 mm. Each drop records a
-          serial number and depth (mm). Energy constant <span className="font-semibold">{ENERGY} kPa/kg/cm²</span>,
-          transition levels every <span className="font-semibold">{TRANSITION_INTERVAL} mm</span> (150, 300, 450, …).
-          Method as taught at the{' '}
-          <span className="font-semibold">Department of Soil Science and Land Resources Management, O.A.U.</span>
-        </p>
+      <div className="no-print card overflow-hidden">
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 text-base font-bold text-slate-800 dark:text-slate-100">
+              <BookOpen className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              How to use this calculator
+            </span>
+            <span className="text-xs font-semibold text-emerald-700 group-open:hidden dark:text-emerald-400">
+              Show steps
+            </span>
+            <span className="hidden text-xs font-semibold text-slate-500 group-open:inline dark:text-slate-400">
+              Hide
+            </span>
+          </summary>
+          <div className="border-t border-slate-100 px-5 pb-5 pt-4 dark:border-slate-800">
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {[
+                'Add a reading for each hammer blow (8 kg hammer, 50 cm drop).',
+                'Enter the penetration depth (mm) for each blow — serial numbers are automatic.',
+                'Click “Calculate Results” to generate the detailed table and transition interpolation.',
+                'Review the soil strength summary per 150 mm band and the total soil strength (kPa).',
+                'Download CSV, copy the table to Excel, or use “All Reports” to download a combined PDF for multiple experiments.',
+                'Click “New Experiment” to archive the current result to history before starting the next one.',
+              ].map((text, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              Energy constant: {ENERGY} kPa/kg/cm² · Transition interval: {TRANSITION_INTERVAL} mm. Method as taught at the Department of Soil Science and Land Resources Management, O.A.U.
+            </p>
+          </div>
+        </details>
       </div>
 
       <div className="print-only">

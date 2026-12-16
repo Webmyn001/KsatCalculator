@@ -3,13 +3,9 @@ import {
   PlayCircle,
   Droplets,
   ClipboardList,
-  FlaskConical,
-  LineChart,
   Gauge,
-  FileSpreadsheet,
   BookOpen,
   GraduationCap,
-  Calculator,
   Ruler,
 } from 'lucide-react';
 import Header from '../components/Header';
@@ -44,228 +40,253 @@ function SectionHeading({ icon: Icon, title, subtitle }) {
   );
 }
 
+function StepList({ steps, color = 'emerald' }) {
+  const colors = {
+    emerald: 'bg-emerald-600',
+    slate: 'bg-slate-600',
+    sky: 'bg-sky-600',
+  };
+  const dot = colors[color] || colors.emerald;
+  return (
+    <ol className="space-y-3">
+      {steps.map((text, i) => (
+        <li key={i} className="flex items-start gap-3">
+          <span
+            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${dot} text-[11px] font-bold text-white`}
+          >
+            {i + 1}
+          </span>
+          <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{text}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function ToolCard({ icon: Icon, title, description, onClick, accent, buttonLabel }) {
+  const accents = {
+    emerald: {
+      icon: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
+      btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+      ring: 'ring-emerald-100 dark:ring-emerald-900/50',
+    },
+    slate: {
+      icon: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+      btn: 'bg-slate-700 hover:bg-slate-800 text-white',
+      ring: 'ring-slate-200 dark:ring-slate-700',
+    },
+    sky: {
+      icon: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
+      btn: 'bg-sky-600 hover:bg-sky-700 text-white',
+      ring: 'ring-sky-100 dark:ring-sky-900/50',
+    },
+  };
+  const a = accents[accent] || accents.emerald;
+  return (
+    <div className={`card flex h-full flex-col p-6 ring-1 ${a.ring}`}>
+      <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${a.icon}`}>
+        <Icon className="h-6 w-6" aria-hidden="true" />
+      </div>
+      <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">{title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        {description}
+      </p>
+      <button
+        onClick={onClick}
+        className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${a.btn}`}
+      >
+        <PlayCircle className="h-4 w-4" aria-hidden="true" />
+        {buttonLabel}
+      </button>
+    </div>
+  );
+}
+
 function Landing({ onStart, onStartDcp, onStartCalibration }) {
-  const features = [
+  const tools = [
     {
-      icon: FlaskConical,
-      title: 'Field Measurements',
-      text: 'Record volume readings every 30 seconds and watch every derived value update live.',
+      icon: Droplets,
+      accent: 'emerald',
+      title: 'Hydraulic Conductivity',
+      description:
+        'Calculate infiltration and unsaturated hydraulic conductivity (K) from Mini Disk Infiltrometer readings using the Zhang (1997) method.',
+      onClick: onStart,
+      buttonLabel: 'Open Infiltrometer',
     },
     {
       icon: Gauge,
-      title: 'Zhang (1997) Method',
-      text: 'Hydraulic conductivity K = C₁/A from the quadratic fit of cumulative infiltration vs √time.',
+      accent: 'slate',
+      title: 'Soil Strength (DCP)',
+      description:
+        'Convert Dynamic Cone Penetrometer blow depths into energy values and total soil strength (kPa) per 150 mm depth band.',
+      onClick: onStartDcp,
+      buttonLabel: 'Open DCP Calculator',
     },
     {
-      icon: FileSpreadsheet,
-      title: 'One-Click Reports',
-      text: 'Export a formatted Excel workbook, a professional PDF report, or a PNG of the graph.',
+      icon: Ruler,
+      accent: 'sky',
+      title: 'Moisture Meter Calibration',
+      description:
+        'Calibrate a moisture meter from oven-dried samples, then convert field readings to estimated moisture content.',
+      onClick: onStartCalibration,
+      buttonLabel: 'Open Moisture Meter',
     },
-  ];
-
-  const steps = [
-    { n: '1', text: 'Fill in the experiment details and date.' },
-    { n: '2', text: 'Pick a soil texture to auto-fill the Van Genuchten A parameter.' },
-    { n: '3', text: 'Type the volume remaining in the disk at each time step.' },
-    { n: '4', text: 'Read off infiltration, the polynomial equation, R² and K instantly.' },
-  ];
-
-  const dcpSteps = [
-    { n: '1', text: 'Drop the 8 kg hammer from 50 cm and enter the penetration depth (mm) reached by each blow.' },
-    { n: '2', text: 'Serial numbers are generated automatically — you only type in each depth reading.' },
-    { n: '3', text: 'Readings landing exactly on a 150 mm transition level (150, 300, 450, …) are interpolated between the previous and next depths.' },
-    { n: '4', text: 'Energy values are summed per 150 mm depth band to report the total soil strength in kPa.' },
   ];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="animate-fadeUp overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-600 shadow-xl">
-        <div className="px-6 py-12 text-center text-white sm:px-12 sm:py-16">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-            <Droplets className="h-9 w-9" aria-hidden="true" />
-          </div>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Mini Disk Infiltrometer Calculator
-          </h2>
-          <p className="mt-2 text-lg font-semibold text-emerald-100">
-            (2 cm Suction)
-          </p>
-          <blockquote className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-emerald-50 sm:text-base">
-            This application calculates infiltration characteristics and hydraulic
-            conductivity from Mini Disk Infiltrometer field measurements following the
-            method used in Soil Physics laboratories.
-          </blockquote>
-          <button
-            onClick={onStart}
-            className="mt-8 inline-flex items-center gap-2.5 rounded-2xl bg-white px-8 py-4 text-base font-bold text-emerald-800 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-          >
-            <PlayCircle className="h-6 w-6" aria-hidden="true" />
-            Start New Experiment
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        {features.map(({ icon: Icon, title, text }) => (
-          <div
-            key={title}
-            className="card animate-fadeUp p-5"
-            style={{ animationDelay: '0.1s' }}
-          >
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-              <Icon className="h-5 w-5" aria-hidden="true" />
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      {/* Hero */}
+      <div className="animate-fadeUp overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 shadow-xl">
+        <div className="px-6 py-12 sm:px-12 sm:py-16">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-100 ring-1 ring-white/20">
+              <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+              Soil Physics field tools
+            </p>
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Soil calculations, made simple.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+              Enter your field readings, get instant results, and download ready-to-use
+              reports — all in your browser.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                onClick={onStart}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-800 shadow transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <Droplets className="h-4 w-4" aria-hidden="true" />
+                Start Infiltrometer
+              </button>
+              <button
+                onClick={onStartDcp}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/15"
+              >
+                <Gauge className="h-4 w-4" aria-hidden="true" />
+                Soil Strength
+              </button>
+              <button
+                onClick={onStartCalibration}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/15"
+              >
+                <Ruler className="h-4 w-4" aria-hidden="true" />
+                Moisture Meter
+              </button>
             </div>
-            <h3 className="mb-1 font-bold text-slate-800 dark:text-slate-100">{title}</h3>
-            <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">{text}</p>
           </div>
-        ))}
-      </div>
-
-      <div className="card mt-6 p-6">
-        <h3 className="mb-4 flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100">
-          <ClipboardList className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          How it works
-        </h3>
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {steps.map(({ n, text }) => (
-            <li key={n} className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
-                {n}
-              </span>
-              <span className="pt-0.5 text-sm text-slate-600 dark:text-slate-300">{text}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="animate-fadeUp mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-700 via-slate-600 to-slate-500 shadow-xl">
-        <div className="px-6 py-12 text-center text-white sm:px-12">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-            <Gauge className="h-9 w-9" aria-hidden="true" />
-          </div>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-            Dynamic Cone Penetrometer (DCP) Calculator
-          </h2>
-          <blockquote className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-100 sm:text-base">
-            Estimates soil strength from penetration readings. An 8 kg hammer is dropped
-            freely from a height of 50 cm and the penetration depth (mm) is recorded after
-            every blow. Each reading is converted into an energy value and summed into a
-            total soil strength in kPa.
-          </blockquote>
-          <button
-            onClick={onStartDcp}
-            className="mt-8 inline-flex items-center gap-2.5 rounded-2xl bg-white px-8 py-4 text-base font-bold text-slate-800 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-          >
-            <PlayCircle className="h-6 w-6" aria-hidden="true" />
-            Start DCP Calculator
-          </button>
         </div>
       </div>
 
-      <div className="card mt-6 p-6">
-        <h3 className="mb-4 flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100">
-          <Calculator className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          How the DCP calculator works
-        </h3>
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {dcpSteps.map(({ n, text }) => (
-            <li key={n} className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-600 text-xs font-bold text-white">
-                {n}
-              </span>
-              <span className="pt-0.5 text-sm text-slate-600 dark:text-slate-300">{text}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="animate-fadeUp mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-sky-700 via-sky-600 to-emerald-600 shadow-xl">
-        <div className="px-6 py-12 text-center text-white sm:px-12">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-            <Ruler className="h-9 w-9" aria-hidden="true" />
-          </div>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-            Moisture Meter Calibration
-          </h2>
-          <blockquote className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-base">
-            Calibrate a moisture meter against oven-dried gravimetric samples
-            (Dry / Moist / Wet) and fit a linear equation MC = aR + b, then convert
-            field readings into estimated volumetric moisture content.
-          </blockquote>
-          <button
-            onClick={onStartCalibration}
-            className="mt-8 inline-flex items-center gap-2.5 rounded-2xl bg-white px-8 py-4 text-base font-bold text-sky-800 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-          >
-            <PlayCircle className="h-6 w-6" aria-hidden="true" />
-            Open Moisture Meter
-          </button>
+      {/* Tools */}
+      <section className="mt-12">
+        <div className="mb-6">
+          <h3 className="text-2xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100">
+            Choose a calculator
+          </h3>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Three tools for common soil-physics field and lab calculations.
+          </p>
         </div>
-      </div>
-
-      <div className="card mt-6 p-6">
-        <h3 className="mb-4 flex items-center gap-2 font-bold text-slate-800 dark:text-slate-100">
-          <Ruler className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          How the moisture meter calibration works
-        </h3>
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {[
-            { n: '1', text: 'Collect soil cores with a sampler of known volume, then weigh each sample wet.' },
-            { n: '2', text: 'Oven-dry the samples and weigh them again to get dry mass.' },
-            { n: '3', text: 'Take a meter reading on each sample (Dry, Moist, Wet) and pair it with the core.' },
-            { n: '4', text: 'The calculator converts references to volumetric moisture and fits MC = aR + b with R² and RMSE.' },
-            { n: '5', text: 'Enter or paste field readings to get estimated moisture content, with CSV / Excel / PDF export.' },
-          ].map(({ n, text }) => (
-            <li key={n} className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-600 text-xs font-bold text-white">
-                {n}
-              </span>
-              <span className="pt-0.5 text-sm text-slate-600 dark:text-slate-300">{text}</span>
-            </li>
+        <div className="grid gap-5 md:grid-cols-3">
+          {tools.map((t) => (
+            <ToolCard key={t.title} {...t} />
           ))}
-        </ol>
-      </div>
+        </div>
+      </section>
 
-      <div className="card mt-6 flex items-start gap-3 p-5">
+      {/* How to use */}
+      <section className="mt-14">
+        <div className="mb-6">
+          <h3 className="text-2xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100">
+            How to use
+          </h3>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Step-by-step guides for each calculator.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="card p-6">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                <Droplets className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-800 dark:text-slate-100">Hydraulic Conductivity</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Mini Disk Infiltrometer</p>
+              </div>
+            </div>
+            <StepList
+              color="emerald"
+              steps={[
+                'Click “Start Infiltrometer”, then enter your experiment details (name, location, date).',
+                'Select the soil texture to auto-fill the Van Genuchten A parameter (or type A manually).',
+                'Enter the volume remaining in the infiltrometer at each 30-second time step.',
+                'Check the live results: cumulative infiltration, the polynomial fit (C1, C2), R², hydraulic conductivity K = C1/A, and sorptivity.',
+                'Review the graph and the measurement table.',
+                'Download your work: Excel, PDF, or graph PNG. Use “All Reports” to combine multiple experiments into one PDF, and “New Experiment” to archive the current run before starting the next.',
+              ]}
+            />
+          </div>
+
+          <div className="card p-6">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <Gauge className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-800 dark:text-slate-100">Soil Strength</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Dynamic Cone Penetrometer</p>
+              </div>
+            </div>
+            <StepList
+              color="slate"
+              steps={[
+                'Open the DCP calculator and click “Add Reading” for each hammer blow.',
+                'Enter the penetration depth (mm) for each blow (serial numbers are automatic).',
+                'Click “Calculate Results” to generate the detailed table, transition interpolation, and the 150 mm band summary.',
+                'Review the total soil strength (kPa).',
+                'Download your work: CSV, copy the table to Excel, or “All Reports” for a combined PDF. Use “New Experiment” to archive and start another.',
+              ]}
+            />
+          </div>
+
+          <div className="card p-6">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                <Ruler className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-800 dark:text-slate-100">Moisture Meter Calibration</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Gravimetric to volumetric</p>
+              </div>
+            </div>
+            <StepList
+              color="sky"
+              steps={[
+                'Open Moisture Meter Calibration and enter the core sampler volume (and water density if needed).',
+                'For each sample (Dry, Moist, Wet), enter the meter reading, wet mass, and oven-dry mass.',
+                'The app calculates gravimetric/volumetric moisture and fits the calibration equation MC = aR + b.',
+                'Enter field meter readings to get estimated moisture content.',
+                'Download results as CSV, Excel, or PDF, or download the calibration sample table to Excel.',
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* About / trust */}
+      <div className="mt-10 flex items-start gap-3 rounded-2xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200 dark:bg-slate-900/60 dark:ring-slate-800">
         <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
         <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Both calculators follow the Soil Physics laboratory practicals used in the
-          <span className="font-semibold">
-            {' '}Department of Soil Science and Land Resources Management, Obafemi Awolowo
-            University (O.A.U.){' '}
-          </span>
-          — the unsaturated hydraulic conductivity method of Zhang (1997) for the
-          infiltrometer and the DCP energy convention for soil strength. All calculations
-          run instantly in your browser — no data leaves this page.
+          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
+          University (O.A.U.), Ile-Ife. Calculations run in your browser — your data stays on your device.
         </p>
       </div>
 
       <footer className="mt-10 border-t border-slate-200 pt-6 pb-2 text-center dark:border-slate-800">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-          Calculators
-        </p>
-        <div className="mx-auto mt-3 flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Droplets className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Mini Disk Infiltrometer (2 cm Suction)
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Gauge className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Dynamic Cone Penetrometer (DCP)
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Ruler className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Moisture Meter Calibration
-          </span>
-        </div>
-        <p className="mt-4 text-xs text-slate-400 dark:text-slate-500">
-          Built for the Department of Soil Science and Land Resources Management,
-          Obafemi Awolowo University, Ile-Ife, Osun State.
-        </p>
-        <p className="mt-1 text-xs text-slate-300 dark:text-slate-600">
-          KunsatCalculator
-        </p>
-        <p className="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
-          Developed by Bello Muhyideen (Webmyn)
+        <p className="text-xs text-slate-400 dark:text-slate-500">
+          KunsatCalculator · Developed by Bello Muhyideen (Webmyn)
         </p>
       </footer>
     </main>
@@ -318,17 +339,43 @@ function Workspace({ calc, toast, dark, graphRef }) {
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="no-print flex items-start gap-3 rounded-2xl bg-emerald-50 px-5 py-4 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:ring-emerald-900">
-        <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-        <p className="text-sm leading-relaxed text-emerald-900 dark:text-emerald-200">
-          The procedure follows the Soil Physics laboratory practical used in the{' '}
-          <span className="font-semibold">
-            Department of Soil Science and Land Resources Management, Obafemi Awolowo
-            University (O.A.U.)
-          </span>{' '}
-          and the unsaturated hydraulic conductivity method of Zhang (1997). All calculations
-          run instantly in your browser — no data leaves this page.
-        </p>
+      <div className="no-print card overflow-hidden">
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 text-base font-bold text-slate-800 dark:text-slate-100">
+              <BookOpen className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              How to use this calculator
+            </span>
+            <span className="text-xs font-semibold text-emerald-700 group-open:hidden dark:text-emerald-400">
+              Show steps
+            </span>
+            <span className="hidden text-xs font-semibold text-slate-500 group-open:inline dark:text-slate-400">
+              Hide
+            </span>
+          </summary>
+          <div className="border-t border-slate-100 px-5 pb-5 pt-4 dark:border-slate-800">
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {[
+                'Enter your experiment details (name, location, date).',
+                'Select a soil texture to auto-fill the Van Genuchten A parameter (or enter A manually).',
+                'Type the volume remaining in the infiltrometer at each 30-second time step.',
+                'Check the live results: cumulative infiltration, polynomial fit, R², hydraulic conductivity K = C1/A, and sorptivity.',
+                'Review the graph and measurement table.',
+                'Download your report as Excel, PDF, or graph PNG. Use “All Reports” to combine multiple experiments into one PDF. Click “New Experiment” to archive the current run before starting the next.',
+              ].map((text, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+              Method: Zhang (1997), Mini Disk Infiltrometer (2 cm suction). Calculations run in your browser.
+            </p>
+          </div>
+        </details>
       </div>
 
       <div className="print-only">
