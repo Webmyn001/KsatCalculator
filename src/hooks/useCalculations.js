@@ -202,6 +202,30 @@ export function useCalculations() {
     return item;
   }, [archiveCurrent]);
 
+  // Fresh start from home page: clear previous data without archiving.
+  const freshStart = useCallback(() => {
+    undoStack.current = [];
+    setState((s) => ({
+      ...makeDefaultState(),
+      unit: s.unit,
+      scientific: s.scientific,
+    }));
+    setFormVersion((v) => v + 1);
+  }, []);
+
+  // Next experiment during the same session: archive current run, keep
+  // experiment details, clear only readings (and Van Genuchten/measurement inputs reset? no - keep A/texture, clear readings).
+  const nextExperiment = useCallback(() => {
+    const item = archiveCurrent();
+    undoStack.current = [];
+    setState((s) => ({
+      ...s,
+      volumeInputs: EMPTY_INPUTS(),
+    }));
+    setFormVersion((v) => v + 1);
+    return item;
+  }, [archiveCurrent]);
+
   const loadSample = useCallback(() => {
     pushUndo();
     setState((s) => ({ ...s, volumeInputs: [...SAMPLE_VOLUMES] }));
@@ -241,6 +265,8 @@ export function useCalculations() {
     setScientific,
     undo,
     reset,
+    freshStart,
+    nextExperiment,
     loadSample,
     restoreHistory,
     removeHistory,

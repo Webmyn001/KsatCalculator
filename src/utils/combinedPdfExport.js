@@ -14,8 +14,11 @@ const EMERALD_DARK = [4, 120, 87];
 
 function sanitize(s) {
   return String(s ?? 'N/A')
-    .replace(/√/g, 'sqrt')
-    .replace(/−/g, '-')
+    .replace(/\u221A/g, 'sqrt')
+    .replace(/\u2212/g, '-')
+    .replace(/\u00F7/g, '/')
+    .replace(/\u00D7/g, 'x')
+    .replace(/\u00B2/g, '2')
     .replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '');
 }
 
@@ -40,7 +43,7 @@ function computeEntry(entry, fallbackUnit) {
     k,
     sorptivity,
     points,
-    unit: entry.unit || fallbackUnit || 'cm³',
+    unit: entry.unit || fallbackUnit || 'cm3',
     totalInfiltrationCm3: last ? last.cumulative : null,
     finalCumulativeCm: last ? last.cumulativeCm : null,
   };
@@ -231,7 +234,7 @@ export async function exportAllPdf(entries, opts = {}) {
       headStyles: { fillColor: GREEN, textColor: 255, fontStyle: 'bold' },
       styles: { fontSize: 9, cellPadding: 1.8 },
       body: [
-        ['Van Genuchten Parameter A', entry.aParam != null ? String(entry.aParam) : '—'],
+        ['Van Genuchten Parameter A', entry.aParam != null ? String(entry.aParam) : 'N/A'],
         ['Soil Texture (A source)', sanitize(entry.soilTexture) || 'Custom / Manual'],
         ['Disk Area (cm2)', String(DISK_AREA)],
       ],
@@ -259,15 +262,21 @@ export async function exportAllPdf(entries, opts = {}) {
       body: rows.map((r) => [
         r.time,
         formatNumber(r.sqrtTime, 4),
-        r.volume != null ? formatNumber(r.volume, 2) : '—',
-        r.infiltration != null ? formatNumber(r.infiltration, 2) : '—',
-        r.cumulative != null ? formatNumber(r.cumulative, 2) : '—',
-        r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3) : '—',
+        r.volume != null ? formatNumber(r.volume, 2) : 'N/A',
+        r.infiltration != null ? formatNumber(r.infiltration, 2) : 'N/A',
+        r.cumulative != null ? formatNumber(r.cumulative, 2) : 'N/A',
+        r.cumulativeCm != null ? formatNumber(r.cumulativeCm, 3) : 'N/A',
       ]),
     });
     y = doc.lastAutoTable.finalY + 4;
 
     // Equations and results
+    const kDisplay =
+      k != null && regression && aParam != null && aParam !== 0
+        ? `K = C1 / A = ${formatNumber(regression.a, 6)} / ${formatNumber(aParam, 4)} = ${formatNumber(k, 6)} cm/s`
+        : k != null
+          ? `K = C1 / A = ${formatNumber(k, 6)} cm/s`
+          : 'N/A';
     autoTable(doc, {
       startY: y,
       margin: { left: 14, right: 14 },
@@ -275,17 +284,16 @@ export async function exportAllPdf(entries, opts = {}) {
       headStyles: { fillColor: GREEN, textColor: 255, fontStyle: 'bold' },
       styles: { fontSize: 9, cellPadding: 1.8 },
       body: [
-        ['Polynomial Equation', regression ? sanitize(formatEquation(regression)) : '—'],
-        ['Coefficient of Determination (R2)', formatNumber(regression ? regression.r2 : null, 4)],
-        ['Hydraulic Conductivity K = C1 / A (cm/s)', k != null ? formatNumber(k, 6) : '—'],
-        ['Sorptivity Sw (cm s^-1/2)', sorptivity.sw != null ? formatNumber(sorptivity.sw, 6) : '—'],
-        [`Total Infiltration (${unit})`, totalInfiltrationCm3 != null ? formatNumber(totalInfiltrationCm3, 2) : '—'],
-        ['Final Cumulative Depth (cm)', finalCumulativeCm != null ? formatNumber(finalCumulativeCm, 3) : '—'],
+        ['Polynomial Equation', regression ? sanitize(formatEquation(regression)) : 'N/A'],
+        ['R2', formatNumber(regression ? regression.r2 : null, 4)],
+        ['Hydraulic Conductivity', kDisplay],
+        ['Sorptivity Sw (cm/s^0.5)', sorptivity.sw != null ? formatNumber(sorptivity.sw, 6) : 'N/A'],
+        [`Total Infiltration (${unit})`, totalInfiltrationCm3 != null ? formatNumber(totalInfiltrationCm3, 2) : 'N/A'],
+        ['Final Cumulative Depth (cm)', finalCumulativeCm != null ? formatNumber(finalCumulativeCm, 3) : 'N/A'],
         ['Samples fitted (n)', String(sorptivity.n || (regression ? regression.count : 0))],
       ],
       columnStyles: { 0: { cellWidth: 62, fontStyle: 'bold' } },
-    });
-    y = doc.lastAutoTable.finalY + 6;
+    });    y = doc.lastAutoTable.finalY + 6;
 
     // Graph
     const graphW = Math.min(pageWidth - 28, 150);

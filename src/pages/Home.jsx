@@ -21,7 +21,6 @@ import FormulaSection from '../components/FormulaSection';
 import HistoryPanel from '../components/HistoryPanel';
 import DcpCalculator from './DcpCalculator';
 import CalibrationCalculator from './CalibrationCalculator';
-import SorptivityCard from '../components/SorptivityCard';
 import { fittedCurve } from '../utils/regression';
 import { exportAllPdf } from '../utils/combinedPdfExport';
 import { todayISO } from '../utils/formatting';
@@ -275,18 +274,13 @@ function Landing({ onStart, onStartDcp, onStartCalibration }) {
         </div>
       </section>
 
-      {/* About / trust */}
-      <div className="mt-10 flex items-start gap-3 rounded-2xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200 dark:bg-slate-900/60 dark:ring-slate-800">
-        <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
-          University (O.A.U.), Ile-Ife. Calculations run in your browser — your data stays on your device.
-        </p>
-      </div>
-
       <footer className="mt-10 border-t border-slate-200 pt-6 pb-2 text-center dark:border-slate-800">
-        <p className="text-xs text-slate-400 dark:text-slate-500">
-          KunsatCalculator · Developed by Bello Muhyideen (Webmyn)
+        <p className="mx-auto max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
+          University (O.A.U.), Ile-Ife. Calculations run in your browser. Your data stays on your device.
+        </p>
+        <p className="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
+          Developed by Bello Muhyideen (Webmyn)
         </p>
       </footer>
     </main>
@@ -444,9 +438,7 @@ function Workspace({ calc, toast, dark, graphRef }) {
             unit={unit}
             scientific={scientific}
           />
-          <div className="mt-6">
-            <SorptivityCard regression={regression} scientific={scientific} isDark={dark} />
-          </div>
+
         </div>
       </section>
 
@@ -495,16 +487,10 @@ function Workspace({ calc, toast, dark, graphRef }) {
         />
       </section>
 
-      <footer className="print:hidden pt-4 pb-8 text-center">
-        <div className="mx-auto flex max-w-xl items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500">
-          <GraduationCap className="h-4 w-4" aria-hidden="true" />
-          <span>
-            Built for the Department of Soil Science and Land Resources Management,
-            Obafemi Awolowo University, Ile-Ife, Osun State.
-          </span>
-        </div>
-        <p className="mt-1 text-xs text-slate-300 dark:text-slate-600">
-          KunsatCalculator — Mini Disk Infiltrometer &amp; DCP Calculators
+            <footer className="print:hidden pt-4 pb-8 text-center">
+        <p className="mx-auto max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
+          University (O.A.U.), Ile-Ife. Calculations run in your browser. Your data stays on your device.
         </p>
         <p className="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
           Developed by Bello Muhyideen (Webmyn)
@@ -540,7 +526,10 @@ export default function Home({ calc, started, onStart, dark, toggleDark, toast, 
         <Workspace calc={calc} toast={toast} dark={dark} graphRef={graphRef} />
       ) : (
         <Landing
-          onStart={() => onStart(true)}
+          onStart={() => {
+            calc.freshStart();
+            onStart(true);
+          }}
           onStartDcp={() => handleModuleChange('dcp')}
           onStartCalibration={() => handleModuleChange('calibration')}
         />

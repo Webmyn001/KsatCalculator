@@ -7,8 +7,8 @@ const GRAY = [71, 85, 105];
 
 function sanitize(s) {
   return String(s ?? 'N/A')
-    .replace(/√/g, 'sqrt')
-    .replace(/−/g, '-')
+    .replace(/\\u221A/g, 'sqrt')
+    .replace(/\u2212/g, '-')
     .replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '');
 }
 
@@ -101,38 +101,28 @@ export async function exportPdf({
   y = doc.lastAutoTable.finalY + 8;
 
   if (regression) {
+    const c1 = regression.a;
+    const kDisplay =
+      k != null && aParam != null && aParam !== 0
+        ? `K = C1 / A = ${formatNumber(c1, 6)} / ${formatNumber(aParam, 4)} = ${formatNumber(k, 6)} cm/s`
+        : k != null
+          ? `K = C1 / A = ${formatNumber(k, 6)} cm/s`
+          : 'N/A';
+    const body = [
+      ['Polynomial Equation', sanitize(formatEquation(regression))],
+      ['R2', formatNumber(regression.r2, 4)],
+      ['Hydraulic Conductivity', kDisplay],
+    ];
+    if (sorptivity && sorptivity.sw != null) {
+      body.push(['Sorptivity Sw (cm/s^0.5)', formatNumber(sorptivity.sw, 6)]);
+    }
     autoTable(doc, {
       startY: y,
       margin: { left: 14, right: 14 },
       theme: 'grid',
       headStyles: { fillColor: GREEN, textColor: 255, fontStyle: 'bold' },
       styles: { fontSize: 10, cellPadding: 2.4 },
-      body: [
-        ['Polynomial Equation', sanitize(formatEquation(regression))],
-        ['Coefficient of Determination (R²)', formatNumber(regression.r2, 4)],
-        ['Hydraulic Conductivity K = C1 / A (cm/s)', k != null ? formatNumber(k, 6) : '—'],
-      ],
-      columnStyles: {
-        0: { cellWidth: 60, fontStyle: 'bold' },
-      },
-    });
-    y = doc.lastAutoTable.finalY + 8;
-  }
-
-  if (sorptivity && sorptivity.sw != null) {
-    autoTable(doc, {
-      startY: y,
-      margin: { left: 14, right: 14 },
-      theme: 'grid',
-      headStyles: { fillColor: GREEN, textColor: 255, fontStyle: 'bold' },
-      styles: { fontSize: 10, cellPadding: 2.4 },
-      body: [
-        ['Sorptivity Sw (cm s^-1/2)', formatNumber(sorptivity.sw, 6)],
-        ['Sorptivity Equation', sanitize(sorptivity.equation || '—')],
-        ['Coefficient of Determination (R2)', formatNumber(sorptivity.r2, 4)],
-        ['Root Mean Square Error (cm)', formatNumber(sorptivity.rmse, 4)],
-        ['Sample Count (n)', String(sorptivity.n)],
-      ],
+      body,
       columnStyles: {
         0: { cellWidth: 60, fontStyle: 'bold' },
       },
@@ -156,7 +146,7 @@ export async function exportPdf({
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
       doc.setTextColor(...DARK);
-      doc.text('Cumulative Infiltration vs √Time', 14, y);
+      doc.text('Cumulative Infiltration vs sqrt(Time)', 14, y);
       doc.addImage(img, 'PNG', 14, y + 4, imgWidth, imgHeight);
     } catch {
       doc.setTextColor(...GRAY);

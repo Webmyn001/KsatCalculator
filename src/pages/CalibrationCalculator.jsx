@@ -86,7 +86,7 @@ function downloadCsv(filename, headers, rows) {
 export default function CalibrationCalculator({ isDark }) {
   const [rows, setRows] = useState(DEFAULT_ROWS);
 
-  // Reference moisture is measured gravimetrically (g/g by oven-drying), but the
+  // Reference moisture is measured gravimetrically (g/g by oven drying), but the
   // instrument reads volumetric moisture. Using the core-sampler volume and the
   // density of water we convert every reference to volumetric before fitting:
   //   cw = (Mw - Md) / Md * 100          gravimetric (%)
@@ -217,7 +217,7 @@ export default function CalibrationCalculator({ isDark }) {
 
   const canConvert = fit.a != null && fit.b != null;
 
-  // Gravimetric moisture helper (oven-drying method)
+  // Gravimetric moisture helper (oven drying method)
   const [gravWet, setGravWet] = useState('');
   const [gravDry, setGravDry] = useState('');
   const gravResult = calculateGravimetricMoisture(gravWet, gravDry);
@@ -255,9 +255,9 @@ export default function CalibrationCalculator({ isDark }) {
         <p className="text-sm leading-relaxed text-sky-900 dark:text-sky-200">
           Build a calibration equation{' '}
           <span className="font-semibold">MC = a&middot;R + b</span> between an instrument
-          reading (R, volumetric) and reference moisture content obtained by oven-drying.
+          reading (R, volumetric) and reference moisture content obtained by oven drying.
           The instrument reads <span className="font-semibold">volumetric</span> moisture,
-          but the oven-drying reference is{' '}
+          but the oven drying reference is{' '}
           <span className="font-semibold">gravimetric</span> (g water per g dry soil).
           Enter the <span className="font-semibold">volume of the core sampler</span>, the
           density of water, and the wet and dry soil masses for each sample — the page
@@ -284,7 +284,7 @@ export default function CalibrationCalculator({ isDark }) {
               the soil is at its natural moisture state.
             </li>
             <li>
-              Oven-dry each core at 105 °C until constant mass, then weigh it to get the{' '}
+              Oven dry each core at 105 °C until constant mass, then weigh it to get the{' '}
               <span className="font-semibold">dry soil mass</span>.
             </li>
             <li>
@@ -303,7 +303,7 @@ export default function CalibrationCalculator({ isDark }) {
           <SectionHeading
             icon={GraduationCap}
             title="User Guide"
-            subtitle="Step-by-step use of this calculator."
+            subtitle="How to use this calculator, step by step."
           />
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             <li>
@@ -521,7 +521,7 @@ export default function CalibrationCalculator({ isDark }) {
           <SectionHeading
             icon={GraduationCap}
             title="Gravimetric Moisture Calculator"
-            subtitle="Oven-drying method: MC = ((M_wet - M_dry) / M_dry) × 100. Use it to find gravimetric moisture, then transfer the masses into a calibration sample row above."
+            subtitle="Oven drying method: MC = ((M_wet - M_dry) / M_dry) × 100. Use it to find gravimetric moisture, then transfer the masses into a calibration sample row above."
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -833,8 +833,12 @@ export default function CalibrationCalculator({ isDark }) {
       </section>
 
       <footer className="print:hidden pt-4 pb-8 text-center">
+        <p className="mx-auto max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
+          University (O.A.U.), Ile-Ife. Calculations run in your browser. Your data stays on your device.
+        </p>
         <p className="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
-          KunsatCalculator — Soil Physics Instruments
+          Developed by Bello Muhyideen (Webmyn)
         </p>
       </footer>
     </main>

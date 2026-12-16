@@ -11,7 +11,7 @@ export default function HydraulicCard({ k, aCoef, aParam, scientific }) {
           <Gauge className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           Hydraulic Conductivity
         </h2>
-        <InfoTip text="Unsaturated hydraulic conductivity K at the applied suction (2 cm). Computed as K = C₁ / A following Zhang (1997)." />
+        <InfoTip text="Unsaturated hydraulic conductivity K at 2 cm suction, calculated as K = C1 / A (Zhang, 1997)." />
       </div>
 
       {ready ? (
@@ -31,7 +31,7 @@ export default function HydraulicCard({ k, aCoef, aParam, scientific }) {
               Calculation
             </p>
             <p className="flex items-center justify-between py-0.5">
-              <span className="text-slate-500 dark:text-slate-400">C₁ = a (quadratic coef.)</span>
+              <span className="text-slate-500 dark:text-slate-400">C1 = a (quadratic coefficient)</span>
               <span className="font-mono font-semibold text-slate-800 dark:text-slate-100">
                 {formatNumber(aCoef, 6, scientific)} cm/s
               </span>
@@ -43,10 +43,10 @@ export default function HydraulicCard({ k, aCoef, aParam, scientific }) {
               </span>
             </p>
             <div className="my-2 border-t border-slate-200 dark:border-slate-700" />
-            <p className="flex items-center justify-between">
-              <span className="text-slate-500 dark:text-slate-400">K = C₁ / A</span>
-              <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                {formatNumber(k, 6, scientific)} cm/s
+            <p className="flex items-center justify-between gap-3">
+              <span className="text-slate-500 dark:text-slate-400">K = C1 / A</span>
+              <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-right">
+                {formatNumber(aCoef, 6, scientific)} / {formatNumber(aParam, 4, scientific)} = {formatNumber(k, 6, scientific)} cm/s
               </span>
             </p>
           </div>
@@ -58,8 +58,7 @@ export default function HydraulicCard({ k, aCoef, aParam, scientific }) {
             K is not available yet
           </p>
           <p className="max-w-xs text-xs text-slate-400 dark:text-slate-500">
-            Enter volume readings and set the Van Genuchten A parameter (soil texture) to
-            compute K = C₁ / A.
+            Enter volume readings and set the Van Genuchten A parameter to calculate K.
           </p>
         </div>
       )}

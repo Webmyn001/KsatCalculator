@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from 'react';
 import {
   Droplets,
   Gauge,
-  GraduationCap,
   ClipboardList,
   Plus,
   Trash2,
@@ -116,8 +115,8 @@ export default function DcpCalculator() {
     setCopied(false);
     setNotice(
       item
-        ? 'Experiment archived to history. New experiment ready.'
-        : 'New experiment ready.',
+        ? 'Experiment archived to history. Ready for the next test.'
+        : 'Ready for the next test.',
     );
   };
 
@@ -353,7 +352,7 @@ export default function DcpCalculator() {
                 'Click “Calculate Results” to generate the detailed table and transition interpolation.',
                 'Review the soil strength summary per 150 mm band and the total soil strength (kPa).',
                 'Download CSV, copy the table to Excel, or use “All Reports” to download a combined PDF for multiple experiments.',
-                'Click “New Experiment” to archive the current result to history before starting the next one.',
+                'Click “Save & Next Test” to archive the current result to history before starting the next one.',
               ].map((text, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[11px] font-bold text-white">
@@ -553,7 +552,7 @@ export default function DcpCalculator() {
             title="Archive this calculation to history and start a fresh one"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
-            New Experiment
+            Save & Next Test
           </button>
           <button
             type="button"
@@ -603,15 +602,12 @@ export default function DcpCalculator() {
       </section>
 
       <footer className="pt-4 pb-8 text-center">
-        <div className="mx-auto flex max-w-xl items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500">
-          <GraduationCap className="h-4 w-4" aria-hidden="true" />
-          <span>
-            Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo University, Ile-Ife,
-            Osun State.
-          </span>
-        </div>
-        <p className="mt-1 text-xs text-slate-300 dark:text-slate-600">
-          KunsatCalculator — Mini Disk Infiltrometer &amp; DCP Calculators
+        <p className="mx-auto max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          Built for the Department of Soil Science and Land Resources Management, Obafemi Awolowo
+          University (O.A.U.), Ile-Ife. Calculations run in your browser. Your data stays on your device.
+        </p>
+        <p className="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500">
+          Developed by Bello Muhyideen (Webmyn)
         </p>
       </footer>
     </main>

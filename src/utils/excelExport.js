@@ -37,40 +37,40 @@ export async function exportExcel({
   const XLSX = await import('xlsx');
   const wb = XLSX.utils.book_new();
 
-  // ---- Report sheet ----
   const volUnit = unit;
+  const c1 = regression ? regression.a : null;
+  const kDisplay =
+    k != null && c1 != null && aParam != null && aParam !== 0
+      ? `K = C1 / A = ${formatNumber(c1, 6)} / ${formatNumber(aParam, 4)} = ${formatNumber(k, 6)} cm/s`
+      : k != null
+        ? `K = C1 / A = ${formatNumber(k, 6)} cm/s`
+        : 'N/A';
+
   const reportRows = [
-    ['KunsatCalculator — Mini Disk Infiltrometer (2 cm Suction)'],
+    ['KunsatCalculator - Mini Disk Infiltrometer (2 cm Suction)'],
     ['Infiltration & Hydraulic Conductivity Report'],
     [],
-    ['Experiment Name', experiment.name || '—'],
-    ['Location', experiment.location || '—'],
-    ['Soil Type', experiment.soilType || '—'],
-    ['Researcher', experiment.researcher || '—'],
-    ['Experiment Date', experiment.date || '—'],
+    ['Experiment Name', experiment.name || 'N/A'],
+    ['Location', experiment.location || 'N/A'],
+    ['Soil Type', experiment.soilType || 'N/A'],
+    ['Researcher', experiment.researcher || 'N/A'],
+    ['Experiment Date', experiment.date || 'N/A'],
     ['Soil Texture (Van Genuchten)', soilTexture || 'Custom / Manual'],
-    ['Van Genuchten A Parameter', aParam ?? '—'],
-    ['Disk Area (cm²)', DISK_AREA],
+    ['Van Genuchten A Parameter', aParam ?? 'N/A'],
+    ['Disk Area (cm2)', DISK_AREA],
     [],
+    ['Polynomial Equation', regression ? formatEquation(regression) : 'N/A'],
+    ['R2', regression ? formatNumber(regression.r2, 4) : 'N/A'],
+    ['Hydraulic Conductivity', kDisplay],
     ...(sorptivity && sorptivity.sw != null
-      ? [
-          ['Sorptivity Sw (cm s^-1/2)', formatNumber(sorptivity.sw, 6)],
-          ['Sorptivity Equation', sorptivity.equation || '—'],
-          ['Sorptivity R²', formatNumber(sorptivity.r2, 4)],
-          ['Sorptivity RMSE (cm)', formatNumber(sorptivity.rmse, 4)],
-          ['Sorptivity Sample Count (n)', String(sorptivity.n)],
-        ]
+      ? [['Sorptivity Sw (cm/s^0.5)', formatNumber(sorptivity.sw, 6)]]
       : []),
-    ['Polynomial Equation', regression ? formatEquation(regression) : 'No valid data'],
-    ['R²', regression ? formatNumber(regression.r2, 4) : '—'],
-    ['Hydraulic Conductivity K (cm/s)', k != null ? formatNumber(k, 6) : '—'],
-    [],
-    ['Date Generated', dateGenerated],
   ];
+
   const report = XLSX.utils.aoa_to_sheet(reportRows);
-  report['!cols'] = [{ wch: 34 }, { wch: 40 }];
+  report['!cols'] = [{ wch: 34 }, { wch: 60 }];
   const titleCell = report['A1'];
-  titleCell.s = TITLE_STYLE;
+  if (titleCell) titleCell.s = TITLE_STYLE;
   for (let r = 2; r < reportRows.length; r += 1) {
     const cell = report[XLSX.utils.encode_cell({ r, c: 0 })];
     if (cell && reportRows[r][0] && reportRows[r][1] !== undefined) cell.s = LABEL_STYLE;
@@ -78,9 +78,8 @@ export async function exportExcel({
   report['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
   XLSX.utils.book_append_sheet(wb, report, 'Report');
 
-  // ---- Data sheet ----
   const data = [
-    ['Time (s)', '√Time', `Volume Remaining (${volUnit})`, `Infiltration (${volUnit})`, `Cumulative Infiltration (${volUnit})`, 'Cumulative Infiltration (cm)'],
+    ['Time (s)', 'sqrt(Time)', `Volume Remaining (${volUnit})`, `Infiltration (${volUnit})`, `Cumulative Infiltration (${volUnit})`, 'Cumulative Infiltration (cm)'],
     ...rows.map((r) => [
       r.time,
       r.sqrtTime,

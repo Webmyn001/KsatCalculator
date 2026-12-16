@@ -23,7 +23,7 @@ export default function ExportButtons({
   onExportAll,
   exportCount = 0,
 }) {
-  const { state, derived, reset } = calc;
+  const { state, derived } = calc;
   const { experiment, soilTexture, aParam, unit, scientific } = state;
   const { rows, regression, k } = derived;
   const dateGenerated = new Date().toISOString().slice(0, 10);
@@ -80,19 +80,12 @@ export default function ExportButtons({
     toast('Table copied — paste directly into Excel.');
   });
 
-  const handleNew = () => {
-    if (
-      !window.confirm(
-        'Start a new experiment? The current data will be archived to the session history.',
-      )
-    ) {
-      return;
-    }
-    const item = reset();
+  const handleNext = () => {
+    const item = calc.nextExperiment();
     toast(
       item
-        ? 'New experiment started. Previous results saved to history.'
-        : 'New experiment started.',
+        ? 'Current test saved to history. You can enter the next readings now.'
+        : 'Ready for the next test. Enter your readings when ready.',
     );
   };
 
@@ -151,17 +144,17 @@ export default function ExportButtons({
           Copy Table
         </button>
         <button
-          onClick={handleNew}
+          onClick={handleNext}
           className={`${BTN} bg-amber-500 text-white ring-amber-500 hover:bg-amber-600`}
+          title="Save this test to history and clear the readings for the next test"
         >
           <PlusCircle className="h-4 w-4" aria-hidden="true" />
-          New Experiment
+          Save &amp; Next Test
         </button>
       </div>
 
       <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
-        Scientific notation: {scientific ? 'on' : 'off'} · Unit: {unit}. All reports include the
-        experiment information, table, equation, R², hydraulic conductivity and sorptivity.
+        Scientific notation: {scientific ? 'on' : 'off'}. Unit: {unit}. Reports include the table, polynomial equation, hydraulic conductivity, and sorptivity.
       </p>
     </div>
   );
