@@ -26,17 +26,16 @@ function sanitize(s) {
 function computeEntry(entry, fallbackUnit) {
   const volumeInputs = Array.isArray(entry.volumeInputs) ? entry.volumeInputs : [];
   const { rows } = buildRows(volumeInputs);
+  const validRows = rows.filter(
+    (r) => Number.isFinite(r.sqrtTime) && Number.isFinite(r.cumulativeCm),
+  );
   const regression = fitPolynomial(
-    rows
-      .filter((r) => r.cumulativeCm !== null)
-      .map((r) => ({ x: r.sqrtTime, y: r.cumulativeCm })),
+    validRows.map((r) => ({ x: r.sqrtTime, y: r.cumulativeCm })),
   );
   const k = computeHydraulicConductivity(regression ? regression.a : null, entry.aParam);
   const sorptivity = sorptivityFromRegression(regression);
   const last = rows[rows.length - 1];
-  const points = rows
-    .filter((r) => r.cumulativeCm !== null)
-    .map((r) => ({ x: r.sqrtTime, y: r.cumulativeCm }));
+  const points = validRows.map((r) => ({ x: r.sqrtTime, y: r.cumulativeCm }));
   return {
     rows,
     regression,
@@ -53,13 +52,16 @@ function computeEntry(entry, fallbackUnit) {
  * Draw the cumulative infiltration vs sqrt(time) chart directly into the PDF.
  * Drawing natively keeps 20 graphs fast and avoids offscreen DOM rendering.
  */
-function drawChart(doc, box, points, regression) {
+function drawChart(doc, box, inputPoints, regression) {
   const { x, y, w, h } = box;
   doc.setDrawColor(...GRID);
   doc.setLineWidth(0.2);
   doc.rect(x, y, w, h);
 
-  if (!points || points.length === 0) {
+  const points = (inputPoints || []).filter(
+    (p) => Number.isFinite(p.x) && Number.isFinite(p.y),
+  );
+  if (points.length === 0) {
     doc.setTextColor(...GRAY);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
@@ -272,8 +274,8 @@ export async function exportAllPdf(entries, opts = {}) {
 
     // Equations and results
     const kDisplay =
-      k != null && regression && aParam != null && aParam !== 0
-        ? `K = C1 / A = ${formatNumber(regression.a, 6)} / ${formatNumber(aParam, 4)} = ${formatNumber(k, 6)} cm/s`
+      k != null && regression && entry.aParam != null && entry.aParam !== 0
+        ? `K = C1 / A = ${formatNumber(regression.a, 6)} / ${formatNumber(entry.aParam, 4)} = ${formatNumber(k, 6)} cm/s`
         : k != null
           ? `K = C1 / A = ${formatNumber(k, 6)} cm/s`
           : 'N/A';

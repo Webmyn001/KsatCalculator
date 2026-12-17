@@ -25,8 +25,10 @@ export function buildRows(volumeInputs) {
   let cumulative = null;
 
   for (let i = 0; i < TIMES.length; i += 1) {
-    const v = volumes[i];
-    const vPrev = i > 0 ? volumes[i - 1] : null;
+    // Missing trailing cells are `undefined`, not `null`. Normalize so they
+    // never produce NaN rows that break charts and exports.
+    const v = volumes[i] ?? null;
+    const vPrev = i > 0 ? (volumes[i - 1] ?? null) : null;
 
     let infiltration = null;
     if (i === 0) infiltration = 0;
